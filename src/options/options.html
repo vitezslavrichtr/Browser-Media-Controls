@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Media Controls – Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Browser Media Controls</h1>
+        <p class="muted">Settings are saved automatically. <span id="saved" class="saved" hidden>Saved</span></p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Seeking</h2>
+      <div class="grid">
+        <label>Small step <span class="unit">s</span><input type="number" min="0.1" step="0.1" data-num="steps.small"></label>
+        <label>Medium step <span class="unit">s</span><input type="number" min="0.1" step="1" data-num="steps.medium"></label>
+        <label>Large step <span class="unit">s</span><input type="number" min="0.1" step="10" data-num="steps.large"></label>
+        <label>Merge repeated presses within <span class="unit">ms</span><input type="number" min="0" max="2000" step="50" data-num="coalesceMs"></label>
+        <label>Frame rate until measured <span class="unit">fps</span><input type="number" min="1" max="240" step="1" data-num="fpsFallback"></label>
+        <label>Largest stall hole to skip <span class="unit">s</span><input type="number" min="0.1" max="10" step="0.1" data-num="stallMaxGap"></label>
+      </div>
+      <p class="help">Pressing a seek key several times quickly adds the steps up and performs <em>one</em> seek after the
+        merge delay. Streaming players download data for every seek, so this keeps jumps fast. Set 0 to seek on every press.</p>
+    </section>
+
+    <section>
+      <h2>Speed</h2>
+      <div class="grid">
+        <label>Speed step <span class="unit">&times;</span><input type="number" min="0.05" max="1" step="0.05" data-num="speedStep"></label>
+        <label>Minimum <span class="unit">&times;</span><input type="number" min="0.0625" max="1" step="0.05" data-num="minSpeed"></label>
+        <label>Maximum <span class="unit">&times;</span><input type="number" min="1" max="16" step="0.25" data-num="maxSpeed"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Behaviour</h2>
+      <label class="check"><input type="checkbox" data-bool="interceptKeys"> Keyboard shortcuts on the page
+        <span class="help">Only taken over while a large video is on screen, never while typing.</span></label>
+      <label class="check"><input type="checkbox" data-bool="keepPauseState"> Keep the paused / playing state after a seek
+        <span class="help">If the player starts or stops playback on its own right after a seek, BMC restores what you had.</span></label>
+      <label class="check"><input type="checkbox" data-bool="keepSpeed"> Keep my playback speed when the page or a stream reload resets it</label>
+      <label class="check"><input type="checkbox" data-bool="stallGuard"> Skip small holes in the buffered stream when playback gets stuck</label>
+      <label class="check"><input type="checkbox" data-bool="mediaSession"> Use precise steps for media keys / Windows media controls (seek forward/back)</label>
+      <label class="check"><input type="checkbox" data-bool="osd"> Show on-screen feedback</label>
+      <label class="check"><input type="checkbox" data-bool="rememberPosition"> Remember where I stopped in archived programmes (offers to resume)</label>
+    </section>
+
+    <section>
+      <h2>Keyboard shortcuts</h2>
+      <p class="help">Click <strong>+</strong> and press a key combination. Letters follow your keyboard layout; other keys
+        use their physical position (on a Czech keyboard <kbd>[</kbd> <kbd>]</kbd> are the <kbd>ú</kbd> <kbd>)</kbd> keys and
+        the digit row works without Shift). Global shortcuts that work outside the page can be set in
+        <a href="#" id="chrome-shortcuts">Chrome's shortcut settings</a>.</p>
+      <div id="conflicts" class="warn" hidden></div>
+      <table id="keys">
+        <thead><tr><th>Action</th><th>Keys</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button id="reset-keys" class="secondary">Reset all shortcuts</button>
+    </section>
+
+    <section>
+      <h2>Request blocking (optional)</h2>
+      <p class="help">Blocks the hosts below <strong>only for requests made by Magenta TV (and sites you enabled)</strong>.
+        Use the diagnostics report first to see which third-party hosts the site actually loads and how much time they
+        cost. If anything stops working, switch this off. The toolbar badge shows how many requests were blocked.</p>
+      <label class="check"><input type="checkbox" id="block-enabled"> Enable blocking</label>
+      <textarea id="block-hosts" rows="8" spellcheck="false" placeholder="one host per line, e.g. analytics.example.com"></textarea>
+      <div id="block-invalid" class="warn" hidden></div>
+      <button id="block-preset" class="secondary">Add common analytics / tracking hosts</button>
+    </section>
+
+    <section>
+      <h2>Sites</h2>
+      <p class="help">Magenta TV (<code>*.magentatv.cz</code>) is always enabled. Other sites can be enabled from the
+        toolbar popup (“Enable on this site”).</p>
+      <ul id="sites"></ul>
+    </section>
+
+    <section>
+      <h2>Data</h2>
+      <button id="clear-positions" class="secondary">Forget saved positions and markers</button>
+      <button id="reset-all" class="danger">Reset all settings</button>
+      <span id="data-msg" class="muted"></span>
+    </section>
+  </main>
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/keymap.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Blocking fixture</title></head>
+<body>
+  <script>
+    window.ping = async (host) => {
+      try {
+        const r = await fetch('http://' + host + ':' + location.port + '/ping', { cache: 'no-store' });
+        return r.ok ? 'ok' : 'status ' + r.status;
+      } catch (e) {
+        return 'blocked';
+      }
+    };
+  </script>
+</body>
+</html>

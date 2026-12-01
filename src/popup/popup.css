@@ -1,0 +1,72 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1c1f26;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --btn: #f2f4f7;
+  --btn-hover: #e4e7ec;
+  --accent: #2f6fde;
+  --accent-fg: #ffffff;
+  --warn: #b54708;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181d;
+    --fg: #e9ecf2;
+    --muted: #98a2b3;
+    --line: #2b2f38;
+    --btn: #242832;
+    --btn-hover: #2f3441;
+    --accent: #4e8ef7;
+    --warn: #fdb022;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 340px;
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+header { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+h1 { font-size: 15px; margin: 0; }
+section { padding: 10px 0; border-top: 1px solid var(--line); }
+.muted { color: var(--muted); font-size: 12px; }
+.error { color: var(--warn); font-size: 12px; margin-top: 4px; }
+.now { display: flex; align-items: baseline; gap: 8px; }
+#time { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pill { font-size: 11px; padding: 1px 7px; border-radius: 8px; background: var(--btn); color: var(--muted); }
+.pill:empty { display: none; }
+.controls { display: flex; gap: 4px; margin-top: 8px; }
+.controls button { flex: 1; }
+button {
+  font: inherit;
+  padding: 6px 6px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--btn);
+  color: var(--fg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { background: var(--btn-hover); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); color: var(--accent-fg); }
+button:disabled { opacity: .45; cursor: default; }
+.goto { display: flex; gap: 4px; margin-top: 8px; }
+.goto input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fg);
+}
+#toggles label, #diag label { display: flex; gap: 8px; align-items: center; padding: 3px 0; cursor: pointer; }
+footer { display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); }
+a { color: var(--accent); }

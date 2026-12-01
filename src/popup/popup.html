@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Browser Media Controls</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon32.png" alt="" width="24" height="24">
+    <div>
+      <h1>Media Controls</h1>
+      <div id="site" class="muted"></div>
+    </div>
+  </header>
+
+  <section id="unsupported" hidden>
+    <p id="unsupported-text">Browser Media Controls is not active on this page.</p>
+    <button id="enable-site" class="primary" hidden>Enable on this site</button>
+    <p id="enable-note" class="muted" hidden>Reload the tab after granting access.</p>
+  </section>
+
+  <section id="player" hidden>
+    <div class="now">
+      <span id="time">--:--</span>
+      <span id="state" class="pill"></span>
+    </div>
+    <div id="meta" class="muted"></div>
+
+    <div class="controls" role="group" aria-label="Seeking">
+      <button data-action="seek-back-large">&laquo;</button>
+      <button data-action="seek-back-medium">&lsaquo;&lsaquo;</button>
+      <button data-action="seek-back-small">&lsaquo;</button>
+      <button data-action="toggle-play" class="primary">&#9199;</button>
+      <button data-action="seek-fwd-small">&rsaquo;</button>
+      <button data-action="seek-fwd-medium">&rsaquo;&rsaquo;</button>
+      <button data-action="seek-fwd-large">&raquo;</button>
+    </div>
+    <div class="controls" role="group" aria-label="Frames and speed">
+      <button data-action="frame-back">&#8676; frame</button>
+      <button data-action="frame-fwd">frame &#8677;</button>
+      <button data-action="speed-down">&minus;</button>
+      <button data-action="speed-reset" id="speed">1&times;</button>
+      <button data-action="speed-up">+</button>
+    </div>
+    <form id="goto" class="goto">
+      <input id="goto-input" type="text" placeholder="Go to: 1:05:30 · 45 · +90s · 50%" autocomplete="off" spellcheck="false" aria-label="Go to time">
+      <button type="submit">Go</button>
+    </form>
+    <div id="goto-error" class="error" hidden></div>
+    <div class="controls" role="group" aria-label="Tools">
+      <button data-action="toggle-panel">Timeline</button>
+      <button data-action="undo-seek">Undo jump</button>
+      <button data-action="marker-add">Mark</button>
+      <button data-action="pip">PiP</button>
+    </div>
+  </section>
+
+  <section id="toggles">
+    <label><input type="checkbox" data-setting="interceptKeys"> Keyboard shortcuts on the page</label>
+    <label><input type="checkbox" data-setting="keepPauseState"> Keep paused/playing state after seeks</label>
+    <label><input type="checkbox" data-setting="keepSpeed"> Keep my speed if the page resets it</label>
+    <label><input type="checkbox" data-setting="stallGuard"> Skip small holes when playback stalls</label>
+  </section>
+
+  <section id="diag">
+    <label><input type="checkbox" data-setting="diagnostics"> <strong>Diagnostics mode</strong></label>
+    <div id="diag-state" class="muted"></div>
+    <div id="diag-tools" hidden>
+      <form id="note-form" class="goto">
+        <input id="note" type="text" placeholder="Note, e.g. “seek jumped back”" autocomplete="off" aria-label="Note">
+        <button type="submit">Add note</button>
+      </form>
+      <div class="controls">
+        <button id="save">Save report</button>
+        <button id="copy">Copy report</button>
+        <button id="reload">Reload tab</button>
+      </div>
+      <div id="diag-msg" class="muted"></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="#" id="options">Settings &amp; shortcuts</a>
+    <span id="version" class="muted"></span>
+  </footer>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/time.js"></script>
+  <script src="../shared/keymap.js"></script>
+  <script src="../shared/tab-bridge.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

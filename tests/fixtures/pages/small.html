@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Guide fixture (small preview)</title>
+  <style>
+    body { margin: 0; background: #111; color: #ddd; font: 14px sans-serif; }
+    video { width: 240px; height: 135px; position: absolute; right: 20px; top: 20px; }
+    ul { margin: 40px; }
+  </style>
+</head>
+<body>
+  <ul id="list"><li>Programme 1</li><li>Programme 2</li><li>Programme 3</li></ul>
+  <video id="v" src="/media/progressive.webm" muted playsinline preload="auto"></video>
+  <script>
+    // A TV-guide-like page: arrow keys belong to the list, the video is a small preview.
+    window.siteKeyHits = 0;
+    window.seekingCount = 0;
+    document.getElementById('v').addEventListener('seeking', () => { window.seekingCount++; });
+    window.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow')) window.siteKeyHits++; });
+  </script>
+</body>
+</html>

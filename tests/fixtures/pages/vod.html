@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VOD fixture</title>
+  <style>
+    body { margin: 0; background: #111; color: #ddd; font: 14px sans-serif; }
+    #player { width: 960px; height: 540px; margin: 30px auto 10px; position: relative; }
+    video { width: 100%; height: 100%; background: #000; display: block; }
+    #text { display: block; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div id="player"><video id="v" src="/media/progressive.webm" muted playsinline preload="auto"></video></div>
+  <input id="text" type="text" placeholder="type here">
+  <script>
+    // A stand-in for a site player. Behaviours a real site might have can be
+    // switched on by tests: its own coarse 60 s arrow-key jump, auto-play after
+    // a seek, reverting seeks it did not initiate, and reloading the source.
+    const v = document.getElementById('v');
+    window.seekingCount = 0;
+    window.siteKeyHits = 0;
+    window.autoPlayAfterSeek = false;
+    window.revertSeeks = false;
+    v.addEventListener('seeking', () => { window.seekingCount++; });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        window.siteKeyHits++;
+        v.currentTime += e.key === 'ArrowRight' ? 60 : -60;
+      }
+    });
+    v.addEventListener('seeked', () => { if (window.autoPlayAfterSeek) v.play(); });
+    let reverting = false;
+    let lastGood = 0;
+    v.addEventListener('timeupdate', () => { if (!v.seeking) lastGood = v.currentTime; });
+    v.addEventListener('seeking', () => {
+      if (!window.revertSeeks || reverting) return;
+      const back = lastGood;
+      setTimeout(() => {
+        reverting = true;
+        v.currentTime = back;
+        setTimeout(() => { reverting = false; }, 100);
+      }, 400);
+    });
+    window.reloadSource = () => {
+      const t = v.currentTime;
+      v.src = '/media/progressive.webm?reload=' + Date.now();
+      v.currentTime = t;
+    };
+  </script>
+</body>
+</html>

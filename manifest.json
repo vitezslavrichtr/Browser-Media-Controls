@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Media Controls",
+  "version": "0.1.0",
+  "description": "Precise seeking, archive navigation and performance diagnostics for HTML5 video. Tuned for Magenta TV (CZ).",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Browser Media Controls",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "declarativeNetRequest",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.magentatv.cz/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.magentatv.cz/*"
+      ],
+      "js": [
+        "src/shared/defaults.js",
+        "src/shared/time.js",
+        "src/shared/keymap.js",
+        "src/shared/sanitize.js",
+        "src/content/video-tracker.js",
+        "src/content/positions.js",
+        "src/content/controller.js",
+        "src/content/overlay.js",
+        "src/content/diag-recorder.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle-play": {
+      "description": "Play / pause"
+    },
+    "seek-back-medium": {
+      "description": "Seek back (medium step)"
+    },
+    "seek-fwd-medium": {
+      "description": "Seek forward (medium step)"
+    },
+    "toggle-panel": {
+      "description": "Show / hide the timeline panel"
+    }
+  }
+}

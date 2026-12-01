@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MSE / DVR fixture</title>
+  <style>
+    body { margin: 0; background: #111; }
+    video { width: 960px; height: 540px; margin: 30px auto; display: block; background: #000; }
+  </style>
+</head>
+<body>
+  <video id="v" muted playsinline></video>
+  <script>
+    // Minimal segmented-stream player using Media Source Extensions, like the
+    // players used by IPTV/OTT sites. Query parameters:
+    //   live=1 (default) : duration Infinity + live seekable range (DVR window)
+    //   live=0           : finite stream (endOfStream)
+    //   gap=0.5          : shift segments >= 2 by 0.5 s, leaving a hole in the buffer
+    const params = new URLSearchParams(location.search);
+    const live = params.get('live') !== '0';
+    const gap = parseFloat(params.get('gap') || '0');
+    const v = document.getElementById('v');
+    window.seekingCount = 0;
+    v.addEventListener('seeking', () => { window.seekingCount++; });
+    (async () => {
+      const mpd = await (await fetch('/media/dash/manifest.mpd?token=SECRET123')).text();
+      const codecs = /codecs="([^"]+)"/.exec(mpd)[1];
+      const count = Math.round(60 / 4);
+      const ms = new MediaSource();
+      v.src = URL.createObjectURL(ms);
+      await new Promise((r) => ms.addEventListener('sourceopen', r, { once: true }));
+      const sb = ms.addSourceBuffer('video/mp4; codecs="' + codecs + '"');
+      if (live) ms.duration = Infinity;
+      const append = (buf) => new Promise((resolve, reject) => {
+        sb.addEventListener('updateend', resolve, { once: true });
+        sb.addEventListener('error', reject, { once: true });
+        sb.appendBuffer(buf);
+      });
+      const get = async (name) => new Uint8Array(await (await fetch('/media/dash/' + name + '?token=SECRET123')).arrayBuffer());
+      await append(await get('init.mp4'));
+      for (let i = 1; i <= count; i++) {
+        if (gap && i === 2) sb.timestampOffset = gap;
+        await append(await get('seg-' + String(i).padStart(5, '0') + '.m4s'));
+        if (live) ms.setLiveSeekableRange(0, sb.buffered.end(sb.buffered.length - 1));
+      }
+      if (!live) ms.endOfStream();
+      window.playerReady = true;
+    })().catch((e) => { window.playerError = String(e); });
+  </script>
+</body>
+</html>

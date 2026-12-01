@@ -1,0 +1,16 @@
+{
+  "name": "browser-media-controls",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension: precise playback controls, archive navigation and performance diagnostics for Magenta TV (CZ) and other HTML5 video sites.",
+  "scripts": {
+    "test": "node tools/build-diag-bundle.js --check && node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/run.js",
+    "bench": "node tests/perf/bench.js",
+    "build:diag": "node tools/build-diag-bundle.js",
+    "media": "node tests/fixtures/make-media.js",
+    "icons": "python3 tools/make-icons.py",
+    "lint": "node tools/check-syntax.js"
+  },
+  "license": "UNLICENSED"
+}
